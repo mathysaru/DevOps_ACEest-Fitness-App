@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: aceest-shadow
+  namespace: aceest
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: aceest
+      stage: shadow
+  template:
+    metadata:
+      labels:
+        app: aceest
+        stage: shadow
+    spec:
+      imagePullSecrets:
+      - name: regcred
+      containers:
+      - name: aceest
+        image: docker.io/sarumathy25/aceest-fitness:v1.0.0
+        ports:
+        - containerPort: 5000
